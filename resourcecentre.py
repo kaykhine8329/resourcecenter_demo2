@@ -75,10 +75,7 @@ def go():
                 print("Invalid item type.")
 
         elif choice == 2:
-            print("")
-            print("==============================================")
-            print("Display available items")
-            print("==============================================")
+            print_header("Display available items")
             for i in cameras:
                 if i[2] == AVAILABLE:
                     print(i[0], i[1])
@@ -87,10 +84,7 @@ def go():
                     print(i[0], i[1])
 
         elif choice == 3:
-            print("")
-            print("==============================================")
-            print("Loan an item")
-            print("==============================================")
+            print_header("Loan an item")
             print("\nItem types:")
             print("1. Digital Camera")
             print("2. Laptop")
@@ -108,12 +102,12 @@ def go():
                             i[3] = due_date
                             print("Camera", tag, "loaned out.")
             elif item_type == TYPE_LAPTOP:
-                for i in l:
+                for i in laptops:
                     if i[2] == AVAILABLE:
                         print(i[0], i[1])
                 tag = input("Enter asset tag >")
                 due_date = input("Enter due date >")
-                for i in l:
+                for i in laptops:
                     if i[0] == tag:
                         if i[2] == AVAILABLE:
                             i[2] = LOANED
@@ -122,11 +116,8 @@ def go():
             else:
                 print("Invalid item type.")
 
-        elif x == 4:
-            print("")
-            print("==============================================")
-            print("Return an item")
-            print("==============================================")
+        elif choice == 4:
+            print_header("Return an item")
             print("\nItem types:")
             print("1. Digital Camera")
             print("2. Laptop")
@@ -147,15 +138,15 @@ def go():
                         print("Laptop", tag, "returned.")
             else:
                 print("Invalid item type.")
-        elif x == 5:
-            print("Cameras available:", count_available(c))
-            print("Laptops available:", count_available(l))
+        elif choice == 5:
+            print("Cameras available:", count_available(cameras))
+            print("Laptops available:", count_available(laptops))
             
         else:
             print("Invalid choice.")
 
      
-        x = menu()
+        choice = menu()
         
    
     
